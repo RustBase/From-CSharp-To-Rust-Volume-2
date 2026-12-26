@@ -1,0 +1,382 @@
+[package]
+name = "from-csharp-to-rust-volume-2"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[dependencies]
+fixedbitset = "0.5.7"
+indexmap = "2.14.2"
+itertools = "0.15.0"
+nalgebra = "0.35.0"
+ndarray = "0.17.2"
+
+[[bin]]
+name = "r11-01"
+path = "11-lists-and-arrays-vec/11.01-create-a-list-or-an-array/main.rs"
+
+[[bin]]
+name = "r11-02"
+path = "11-lists-and-arrays-vec/11.02-add-add-a-range-insert/main.rs"
+
+[[bin]]
+name = "r11-03"
+path = "11-lists-and-arrays-vec/11.03-count-and-access-by-index/main.rs"
+
+[[bin]]
+name = "r11-04"
+path = "11-lists-and-arrays-vec/11.04-first-last-and-index-from-the-end/main.rs"
+
+[[bin]]
+name = "r11-05"
+path = "11-lists-and-arrays-vec/11.05-take-a-range-and-slice-patterns/main.rs"
+
+[[bin]]
+name = "r11-06"
+path = "11-lists-and-arrays-vec/11.06-remove-replace-and-truncate/main.rs"
+
+[[bin]]
+name = "r11-07"
+path = "11-lists-and-arrays-vec/11.07-change-a-list-while-iterating-it/main.rs"
+
+[[bin]]
+name = "r11-08"
+path = "11-lists-and-arrays-vec/11.08-pop-from-the-end-or-the-front/main.rs"
+
+[[bin]]
+name = "r11-09"
+path = "11-lists-and-arrays-vec/11.09-test-membership-find-the-index-count-matches/main.rs"
+
+[[bin]]
+name = "r11-10"
+path = "11-lists-and-arrays-vec/11.10-pass-a-list-to-a-method/main.rs"
+
+[[bin]]
+name = "r11-11"
+path = "11-lists-and-arrays-vec/11.11-concatenate-copy-and-compare-two-lists/main.rs"
+
+[[bin]]
+name = "r11-12"
+path = "11-lists-and-arrays-vec/11.12-every-nth-reverse-dedup-flatten/main.rs"
+
+[[bin]]
+name = "r11-13"
+path = "11-lists-and-arrays-vec/11.13-chunks-and-sliding-windows/main.rs"
+
+[[bin]]
+name = "r11-14"
+path = "11-lists-and-arrays-vec/11.14-split-a-string-into-a-list-and-join-it/main.rs"
+
+[[bin]]
+name = "r12-01"
+path = "12-tuples/12.01-create-and-access-a-tuple/main.rs"
+
+[[bin]]
+name = "r12-02"
+path = "12-tuples/12.02-deconstruct-a-tuple/main.rs"
+
+[[bin]]
+name = "r12-03"
+path = "12-tuples/12.03-iterate-over-a-tuple-s-elements/main.rs"
+
+[[bin]]
+name = "r12-04"
+path = "12-tuples/12.04-return-a-tuple-from-a-method/main.rs"
+
+[[bin]]
+name = "r12-05"
+path = "12-tuples/12.05-tuple-structs/main.rs"
+
+[[bin]]
+name = "r12-06"
+path = "12-tuples/12.06-compare-sort-and-hash-tuples/main.rs"
+
+[[bin]]
+name = "r12-07"
+path = "12-tuples/12.07-value-tuples-and-reference-tuples/main.rs"
+
+[[bin]]
+name = "r13-01"
+path = "13-dictionaries-hashmap/13.01-create-a-dictionary/main.rs"
+
+[[bin]]
+name = "r13-02"
+path = "13-dictionaries-hashmap/13.02-add-and-update/main.rs"
+
+[[bin]]
+name = "r13-03"
+path = "13-dictionaries-hashmap/13.03-look-up-a-key-and-handle-missing/main.rs"
+
+[[bin]]
+name = "r13-04"
+path = "13-dictionaries-hashmap/13.04-look-up-a-string-key-with-a-str/main.rs"
+
+[[bin]]
+name = "r13-05"
+path = "13-dictionaries-hashmap/13.05-add-if-missing-or-update-in-place-the-entry-api/main.rs"
+
+[[bin]]
+name = "r13-06"
+path = "13-dictionaries-hashmap/13.06-count-and-group-things/main.rs"
+
+[[bin]]
+name = "r13-07"
+path = "13-dictionaries-hashmap/13.07-remove-clear-and-iterate/main.rs"
+
+[[bin]]
+name = "r13-08"
+path = "13-dictionaries-hashmap/13.08-keep-keys-sorted-or-in-insertion-order/main.rs"
+
+[[bin]]
+name = "r13-09"
+path = "13-dictionaries-hashmap/13.09-merge-two-dictionaries-and-invert-one/main.rs"
+
+[[bin]]
+name = "r13-10"
+path = "13-dictionaries-hashmap/13.10-dictionary-with-list-values/main.rs"
+
+[[bin]]
+name = "r13-11"
+path = "13-dictionaries-hashmap/13.11-transform-every-value/main.rs"
+
+[[bin]]
+name = "r13-12"
+path = "13-dictionaries-hashmap/13.12-dispatch-with-a-dictionary-of-functions/main.rs"
+
+[[bin]]
+name = "r13-13"
+path = "13-dictionaries-hashmap/13.13-case-insensitive-keys-and-custom-comparers/main.rs"
+
+[[bin]]
+name = "r13-14"
+path = "13-dictionaries-hashmap/13.14-a-dictionary-shared-between-threads/main.rs"
+
+[[bin]]
+name = "r14-01"
+path = "14-sets-hashset/14.01-create-a-set/main.rs"
+
+[[bin]]
+name = "r14-02"
+path = "14-sets-hashset/14.02-add-remove-membership/main.rs"
+
+[[bin]]
+name = "r14-03"
+path = "14-sets-hashset/14.03-remove-duplicates-and-keep-order/main.rs"
+
+[[bin]]
+name = "r14-04"
+path = "14-sets-hashset/14.04-union-intersection-difference-subset/main.rs"
+
+[[bin]]
+name = "r14-05"
+path = "14-sets-hashset/14.05-sorted-set/main.rs"
+
+[[bin]]
+name = "r14-06"
+path = "14-sets-hashset/14.06-read-only-and-frozen-sets/main.rs"
+
+[[bin]]
+name = "r14-07"
+path = "14-sets-hashset/14.07-a-set-of-our-own-objects/main.rs"
+
+[[bin]]
+name = "r15-01"
+path = "15-other-collections/15.01-stack-and-queue/main.rs"
+
+[[bin]]
+name = "r15-02"
+path = "15-other-collections/15.02-priority-queue/main.rs"
+
+[[bin]]
+name = "r15-03"
+path = "15-other-collections/15.03-jagged-arrays-and-nested-lists/main.rs"
+
+[[bin]]
+name = "r15-04"
+path = "15-other-collections/15.04-rectangular-arrays-as-a-flat-list/main.rs"
+
+[[bin]]
+name = "r15-05"
+path = "15-other-collections/15.05-transpose-a-matrix/main.rs"
+
+[[bin]]
+name = "r15-06"
+path = "15-other-collections/15.06-linked-list/main.rs"
+
+[[bin]]
+name = "r15-07"
+path = "15-other-collections/15.07-bit-arrays/main.rs"
+
+[[bin]]
+name = "r15-08"
+path = "15-other-collections/15.08-spans-and-array-segments/main.rs"
+
+[[bin]]
+name = "r15-09"
+path = "15-other-collections/15.09-observable-collections/main.rs"
+
+[[bin]]
+name = "r15-10"
+path = "15-other-collections/15.10-tensors-and-matrices/main.rs"
+
+[[bin]]
+name = "r16-01"
+path = "16-sorting-and-searching/16.01-sort-in-place-or-to-a-new-list/main.rs"
+
+[[bin]]
+name = "r16-02"
+path = "16-sorting-and-searching/16.02-sort-by-one-key-or-several/main.rs"
+
+[[bin]]
+name = "r16-03"
+path = "16-sorting-and-searching/16.03-stable-and-unstable-sort/main.rs"
+
+[[bin]]
+name = "r16-04"
+path = "16-sorting-and-searching/16.04-sort-doubles-and-nan/main.rs"
+
+[[bin]]
+name = "r16-05"
+path = "16-sorting-and-searching/16.05-sort-strings/main.rs"
+
+[[bin]]
+name = "r16-06"
+path = "16-sorting-and-searching/16.06-sort-a-dictionary-by-value/main.rs"
+
+[[bin]]
+name = "r16-07"
+path = "16-sorting-and-searching/16.07-check-if-a-list-is-sorted/main.rs"
+
+[[bin]]
+name = "r16-08"
+path = "16-sorting-and-searching/16.08-binary-search/main.rs"
+
+[[bin]]
+name = "r16-09"
+path = "16-sorting-and-searching/16.09-find-the-first-match-and-its-index/main.rs"
+
+[[bin]]
+name = "r16-10"
+path = "16-sorting-and-searching/16.10-find-min-and-max-by-key/main.rs"
+
+[[bin]]
+name = "r16-11"
+path = "16-sorting-and-searching/16.11-top-n-and-smallest-n/main.rs"
+
+[[bin]]
+name = "r16-12"
+path = "16-sorting-and-searching/16.12-custom-comparers/main.rs"
+
+[[bin]]
+name = "r17-01"
+path = "17-linq-select-where-aggregate/17.01-transform-every-item-and-collect/main.rs"
+
+[[bin]]
+name = "r17-02"
+path = "17-linq-select-where-aggregate/17.02-filter-items-and-drop-nulls-or-failures/main.rs"
+
+[[bin]]
+name = "r17-03"
+path = "17-linq-select-where-aggregate/17.03-transform-with-the-index-pair-up-sequences/main.rs"
+
+[[bin]]
+name = "r17-04"
+path = "17-linq-select-where-aggregate/17.04-flatten-while-transforming-and-cross-joins/main.rs"
+
+[[bin]]
+name = "r17-05"
+path = "17-linq-select-where-aggregate/17.05-deferred-execution-when-the-work-happens/main.rs"
+
+[[bin]]
+name = "r17-06"
+path = "17-linq-select-where-aggregate/17.06-sum-average-min-max-count-and-statistics/main.rs"
+
+[[bin]]
+name = "r17-07"
+path = "17-linq-select-where-aggregate/17.07-aggregate-fold-and-reduce/main.rs"
+
+[[bin]]
+name = "r17-08"
+path = "17-linq-select-where-aggregate/17.08-any-all-contains-and-stopping-early/main.rs"
+
+[[bin]]
+name = "r17-09"
+path = "17-linq-select-where-aggregate/17.09-turn-many-results-into-one-result/main.rs"
+
+[[bin]]
+name = "r17-10"
+path = "17-linq-select-where-aggregate/17.10-to-a-dictionary-a-lookup-or-a-set/main.rs"
+
+[[bin]]
+name = "r17-11"
+path = "17-linq-select-where-aggregate/17.11-split-into-two-lists-by-a-condition/main.rs"
+
+[[bin]]
+name = "r17-12"
+path = "17-linq-select-where-aggregate/17.12-group-count-and-aggregate-by-key/main.rs"
+
+[[bin]]
+name = "r17-13"
+path = "17-linq-select-where-aggregate/17.13-distinct-set-operations-and-join/main.rs"
+
+[[bin]]
+name = "r17-14"
+path = "17-linq-select-where-aggregate/17.14-query-syntax-iqueryable-and-how-iterators-compare/main.rs"
+
+[[bin]]
+name = "r18-01"
+path = "18-ienumerable-iterators-and-yield-return/18.01-lazy-vs-eager/main.rs"
+
+[[bin]]
+name = "r18-02"
+path = "18-ienumerable-iterators-and-yield-return/18.02-step-through-an-enumerator-by-hand/main.rs"
+
+[[bin]]
+name = "r18-03"
+path = "18-ienumerable-iterators-and-yield-return/18.03-iterate-and-change-items/main.rs"
+
+[[bin]]
+name = "r18-04"
+path = "18-ienumerable-iterators-and-yield-return/18.04-iterate-by-ownership/main.rs"
+
+[[bin]]
+name = "r18-05"
+path = "18-ienumerable-iterators-and-yield-return/18.05-chain-skip-take-flatten/main.rs"
+
+[[bin]]
+name = "r18-06"
+path = "18-ienumerable-iterators-and-yield-return/18.06-peek-at-the-next-item/main.rs"
+
+[[bin]]
+name = "r18-07"
+path = "18-ienumerable-iterators-and-yield-return/18.07-running-totals-and-reversing-a-sequence/main.rs"
+
+[[bin]]
+name = "r18-08"
+path = "18-ienumerable-iterators-and-yield-return/18.08-unzip-into-two-lists/main.rs"
+
+[[bin]]
+name = "r18-09"
+path = "18-ienumerable-iterators-and-yield-return/18.09-enumerate-a-sequence-twice/main.rs"
+
+[[bin]]
+name = "r18-10"
+path = "18-ienumerable-iterators-and-yield-return/18.10-write-an-iterator/main.rs"
+
+[[bin]]
+name = "r18-11"
+path = "18-ienumerable-iterators-and-yield-return/18.11-infinite-sequences/main.rs"
+
+[[bin]]
+name = "r18-12"
+path = "18-ienumerable-iterators-and-yield-return/18.12-iterator-performance-why-this-is-free/main.rs"
+
+[[bin]]
+name = "r18-13"
+path = "18-ienumerable-iterators-and-yield-return/18.13-return-a-sequence-from-a-method/main.rs"
+
+[[bin]]
+name = "r18-14"
+path = "18-ienumerable-iterators-and-yield-return/18.14-group-consecutive-items-permutations-and-products/main.rs"
