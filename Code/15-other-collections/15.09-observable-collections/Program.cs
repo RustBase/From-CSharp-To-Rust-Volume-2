@@ -7,8 +7,8 @@ using System.Collections.ObjectModel;
 {
     var pickList = new ObservableCollection<string>();
     // one subscriber, told about every change
-    pickList.CollectionChanged += (_, e) =>
-        Console.WriteLine($"added {e.NewItems![0]} at {e.NewStartingIndex}");
+    pickList.CollectionChanged += (_, change) => Console.WriteLine(
+        $"added {change.NewItems![0]} at {change.NewStartingIndex}");
     pickList.Add("gloves");
     pickList.Add("tape");
     Console.WriteLine($"pick list: {string.Join(", ", pickList)}");
@@ -30,8 +30,8 @@ using System.Collections.ObjectModel;
 {
     var pickList = new ObservableCollection<string>(
         ["gloves", "tape", "box cutter"]);
-    pickList.CollectionChanged += (_, e) =>
-        Console.WriteLine($"removed {e.OldItems![0]} at {e.OldStartingIndex}");
+    pickList.CollectionChanged += (_, change) => Console.WriteLine(
+        $"removed {change.OldItems![0]} at {change.OldStartingIndex}");
     var changes = 0;
     pickList.CollectionChanged += (_, _) =>
     {

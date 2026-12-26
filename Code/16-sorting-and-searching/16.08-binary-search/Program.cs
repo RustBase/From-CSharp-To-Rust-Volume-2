@@ -12,9 +12,9 @@
     if (missing >= 0) Console.WriteLine($"2800 found at index {missing}");
     else Console.WriteLine($"2800 missing, would go at index {~missing}");
     // a negative result is the complement of the insertion point
-    var at = times.BinarySearch(2800);
-    if (at < 0) at = ~at;
-    times.Insert(at, 2800);
+    var insertionIndex = times.BinarySearch(2800);
+    if (insertionIndex < 0) insertionIndex = ~insertionIndex;
+    times.Insert(insertionIndex, 2800);
     Console.WriteLine($"after inserting 2800: [{string.Join(", ", times)}]");
 
     // Takeaway 1: the raw result for 2800 was -3, and ~(-3) is 2

@@ -26,7 +26,7 @@ fn main() {
     let lines = ["01 +120", "01 -45", "END", "02 -30"].map(String::from);
     let reader = StatementReader { lines: Vec::from(lines), position: 0 };
     for (index, (day, amount)) in reader.enumerate() {
-        println!("transaction {index}: day {day}, {amount}");
+        println!("    transaction {index}: day {day}, {amount}");
     }
 
     // Takeaway 1: the struct keeps its state between calls of next

@@ -16,8 +16,8 @@ fn main() {
     let _: &str = bakery.0;
     let _: i32 = bakery.1;
     // Takeaway 2: the array holds the two coordinates in order
-    let coords = [bakery.1, bakery.2];
-    assert_eq!(coords.len(), 2);
+    let coordinates = [bakery.1, bakery.2];
+    assert_eq!(coordinates.len(), 2);
     assert_eq!(blocks, 7);
     // Watch out: into() turns a tuple of one type into an array and back
     let into_array: [i32; 2] = (bakery.1, bakery.2).into();
@@ -30,10 +30,10 @@ fn main() {
 
 fn blocks_from_depot(stop: (&str, i32, i32)) -> i32 {
     // the two coordinates share one type, so they fit in an array
-    let coords = [stop.1, stop.2];
+    let coordinates = [stop.1, stop.2];
     let mut blocks = 0;
-    for coord in coords {
-        blocks += coord.abs();
+    for coordinate in coordinates {
+        blocks += coordinate.abs();
     }
     blocks
 }
@@ -43,8 +43,8 @@ fn keep_an_array() {
     let library: (&str, [i32; 2]) = ("Library", [-2, 5]);
 
     let mut blocks = 0;
-    for coord in library.1 {
-        blocks += coord.abs();
+    for coordinate in library.1 {
+        blocks += coordinate.abs();
     }
     println!("{} is {blocks} blocks from the depot", library.0);
 

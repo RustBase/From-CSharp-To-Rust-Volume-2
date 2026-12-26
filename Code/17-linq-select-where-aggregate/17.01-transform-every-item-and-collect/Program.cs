@@ -40,10 +40,10 @@
     var customers = orders.Select(order => order.Customer).ToList();
     Console.WriteLine($"customers: {string.Join(", ", customers)}");
 
-        var initials = string.Concat(orders.Select(order => order.Product[0]));
+    var initials = string.Concat(orders.Select(order => order.Product[0]));
     Console.WriteLine($"initials: {initials}");
 
-        var queue =
+    var queue =
         new Queue<int>(orders.Select(order => order.Quantity * order.UnitPrice));
     if (queue.TryDequeue(out var first))
         Console.WriteLine($"queue: first out {first}, {queue.Count} left");

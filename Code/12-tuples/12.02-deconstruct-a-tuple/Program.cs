@@ -13,24 +13,25 @@
 
     List<(string, int, int)> stops =
         [("Depot", 0, 0), ("Bakery", 3, 4), ("Library", -2, 5)];
-    foreach (var (index, (stopName, _, stopY)) in stops.Index())
+    foreach (var (index, (stopName, _, stopNorth)) in stops.Index())
     {
-        Console.WriteLine($"    stop {index}: {stopName}, {stopY} blocks north");
+        Console.WriteLine(
+            $"    stop {index}: {stopName}, {stopNorth} blocks north");
     }
 
-    // Watch out: foreach hands out copies, so stopY is a plain int
+    // Watch out: foreach hands out copies, so stopNorth is a plain int
     var farNorth = 0;
-    foreach (var (_, (_, _, stopY)) in stops.Index())
+    foreach (var (_, (_, _, stopNorth)) in stops.Index())
     {
-        if (stopY > 4)
+        if (stopNorth > 4)
         {
             farNorth++;
         }
     }
     if (farNorth != 1) throw new Exception("one stop is more than 4 north");
     // Watch out: deconstruction goes by position, not by name
-    var (_, swappedY, swappedX) = bakery;
-    if (swappedY != 3 || swappedX != 4)
+    var (_, swappedNorth, swappedEast) = bakery;
+    if (swappedNorth != 3 || swappedEast != 4)
         throw new Exception("deconstruction goes by position");
 }
 

@@ -16,12 +16,16 @@
         Console.WriteLine($"    {item}: was {prices[item]}, now {raised[item]}");
 
     // ToDictionary builds the same map
-    var again = prices.ToDictionary(kv => kv.Key, kv => kv.Value * 110 / 100);
+    var again = prices.ToDictionary(pair => pair.Key, pair => pair.Value * 110 / 100);
     if (again["plums"] != raised["plums"]) throw new Exception("ToDictionary");
     // Watch out: keys that become equal make ToDictionary throw
     var typed = new Dictionary<string, int> { ["plums"] = 1, ["PLUMS"] = 2 };
     var threw = false;
-    try { typed.ToDictionary(kv => kv.Key.ToLowerInvariant(), kv => kv.Value); }
+    try
+    {
+        typed.ToDictionary(
+            pair => pair.Key.ToLowerInvariant(), pair => pair.Value);
+    }
     catch (ArgumentException) { threw = true; }
     if (!threw) throw new Exception("ToDictionary should throw");
 }

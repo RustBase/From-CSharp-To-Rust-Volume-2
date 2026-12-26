@@ -22,8 +22,9 @@ fn main() {
     // orderby total descending
     big_lines.sort_by_key(|(total, _)| Reverse(*total));
     // select
+    println!("lines of 900 cents or more:");
     for (index, (total, order)) in big_lines.iter().enumerate() {
-        println!("line {index}: {} {} {total}", order.0, order.1);
+        println!("    line {index}: {} {} {total}", order.0, order.1);
     }
 
     // Takeaway 2: a for loop builds the same list
@@ -55,8 +56,9 @@ fn in_memory_query() {
     for order in orders.iter().filter(|order| order.2 >= min_quantity) {
         *spent.entry(order.0).or_insert(0) += order.2 * order.3;
     }
+    println!("spent per customer:");
     for (customer, total) in &spent {
-        println!("{customer} spent {total}");
+        println!("    {customer} spent {total}");
     }
 
     // Takeaway 3: Mary's filter line was left out by the filter

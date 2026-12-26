@@ -49,11 +49,11 @@ fn reverse() {
     }
     println!("newest first: {newest_first:?}");
     println!("still in order: {steps:?}");
-    // turn the list itself round
+    // turn the list itself around
     steps.reverse();
     println!("after reverse: {steps:?}");
 
-    // Takeaway 4: reverse on a slice turns part of the list round
+    // Takeaway 4: reverse on a slice turns part of the list around
     let mut weekend_swapped: Vec<u32> = vec![4200, 8100, 6500, 12000, 3900, 7700, 9800];
     weekend_swapped[5..].reverse();
     assert_eq!(weekend_swapped[5..], [9800, 7700]);
@@ -89,7 +89,7 @@ fn flatten() {
     println!("days: {days:?}");
     println!("count: {}", days.len());
 
-    // Takeaway 8: the weeks are still there
+    // Takeaway 6: the weeks are still there
     assert_eq!(weeks.len(), 2);
     assert_eq!(weeks[1].len(), 3);
     // Watch out: concat removes one level only

@@ -6,8 +6,8 @@ fn main() {
     let mut grid: Vec<Vec<u16>> =
         vec![vec![5, 0, 2, 7], vec![1, 3, 0, 4], vec![6, 2, 8, 0]];
 
-    for (r, aisle) in grid.iter().enumerate() {
-        println!("    aisle {r}: {aisle:?}");
+    for (row, aisle) in grid.iter().enumerate() {
+        println!("    aisle {row}: {aisle:?}");
     }
     println!("aisle 1, bay 2: {}", grid[1][2]);
 
@@ -58,8 +58,8 @@ fn empty_and_ragged() {
     racks.push(vec![4, 1]);
     racks.push(vec![3]);
     racks.push(vec![2, 2, 5]);
-    for (r, rack) in racks.iter().enumerate() {
-        println!("    rack {r}, length {}: {rack:?}", rack.len());
+    for (row, rack) in racks.iter().enumerate() {
+        println!("    rack {row}, length {}: {rack:?}", rack.len());
     }
 
     // Takeaway 3: every row of fresh is zeros

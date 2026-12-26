@@ -32,7 +32,7 @@
     Console.WriteLine($"roster: {roster.Count} names");
 
     // Watch out: both names see one list
-    roster.Add("Kim");
+    roster.Add("Mary");
     if (members.Count != 4) throw new Exception("one list, two names");
 }
 

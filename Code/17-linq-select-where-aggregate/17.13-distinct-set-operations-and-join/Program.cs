@@ -60,9 +60,10 @@
         (order, customer) =>
             $"{order.Customer} {order.Product} ships to {customer.City}")
         .ToList();
+    Console.WriteLine("shipping list:");
     for (var index = 0; index < shipped.Count; index++)
     {
-        Console.WriteLine($"line {index}: {shipped[index]}");
+        Console.WriteLine($"    line {index}: {shipped[index]}");
     }
 
     // Watch out: Sam's line is dropped
@@ -91,9 +92,10 @@
         customer => customer.Name, order => order.Customer,
         (customer, lines) => (customer.Name, customer.City,
             Products: string.Join(", ", lines.Select(order => order.Product))));
+    Console.WriteLine("orders per customer:");
     foreach (var (name, city, products) in linesOf)
     {
         var shown = products == "" ? "no orders" : products;
-        Console.WriteLine($"{name} in {city}: {shown}");
+        Console.WriteLine($"    {name} in {city}: {shown}");
     }
 }

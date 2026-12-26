@@ -6,17 +6,18 @@
     List<(int Day, int Amount)> transactions =
         [(1, 120), (1, -45), (2, -30), (4, 200), (4, -15), (5, -60)];
 
-    using var it = transactions.GetEnumerator();
+    using var enumerator = transactions.GetEnumerator();
     // the look-ahead, kept by hand
-    var hasItem = it.MoveNext();
+    var hasItem = enumerator.MoveNext();
     while (hasItem)
     {
-        var (day, net) = it.Current;
+        var (day, net) = enumerator.Current;
         var count = 1;
         // step on, and keep the item when it is on the same day
-        while ((hasItem = it.MoveNext()) && it.Current.Day == day)
+        while ((hasItem = enumerator.MoveNext())
+            && enumerator.Current.Day == day)
         {
-            net += it.Current.Amount;
+            net += enumerator.Current.Amount;
             count++;
         }
         var noun = count == 1 ? "transaction" : "transactions";

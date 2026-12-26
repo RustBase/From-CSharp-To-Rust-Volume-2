@@ -9,7 +9,7 @@ fn main() {
 
     // zip stops at the shorter side
     for (number, month) in (1001..).zip(months) {
-        println!("statement {number}: {month}");
+        println!("    statement {number}: {month}");
     }
 
     // Takeaway 1: zip asks the range first, so 1004 is made and dropped

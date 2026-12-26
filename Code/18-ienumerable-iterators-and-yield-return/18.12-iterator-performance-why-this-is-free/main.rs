@@ -18,7 +18,7 @@ fn main() {
         .sum();
     println!("chain total: {chain_total}");
 
-    // the loop the optimizer turns the chain into
+    // the same work written out as a loop
     let mut loop_total = 0;
     for (_, amount) in &transactions {
         if *amount < 0 {

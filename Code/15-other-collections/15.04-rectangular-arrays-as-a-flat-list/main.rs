@@ -16,8 +16,8 @@ fn main() {
 
     let bay = 3;
     let mut column: Vec<u16> = Vec::new();
-    for r in 0..rows {
-        column.push(grid[r * cols + bay]);
+    for row in 0..rows {
+        column.push(grid[row * cols + bay]);
     }
     println!("bay {bay} down the aisles: {column:?}");
 
@@ -66,9 +66,9 @@ fn main() {
 }
 
 // Watch out: the index of a cell, refusing a bay past the end of the aisle
-fn cell_index(r: usize, c: usize, cols: usize) -> usize {
-    assert!(c < cols, "bay {c} is past the end of the aisle");
-    r * cols + c
+fn cell_index(row: usize, col: usize, cols: usize) -> usize {
+    assert!(col < cols, "bay {col} is past the end of the aisle");
+    row * cols + col
 }
 
 // Code 15.4.4
@@ -77,18 +77,18 @@ fn whole_aisles() {
     let grid: Vec<u16> = vec![5, 0, 2, 7, 1, 3, 0, 4, 6, 2, 8, 0];
 
     // chunks cuts the flat Vec into slices of cols cells, one per aisle
-    for (r, aisle) in grid.chunks(cols).enumerate() {
+    for (row, aisle) in grid.chunks(cols).enumerate() {
         let mut total: u16 = 0;
         for count in aisle {
             total += count;
         }
-        println!("    aisle {r}: {aisle:?}, total {total}");
+        println!("    aisle {row}: {aisle:?}, total {total}");
     }
 
     // one aisle is a slice of the flat Vec, with no copy
-    let row = 1;
-    let aisle = &grid[row * cols..(row + 1) * cols];
-    println!("aisle {row} on its own: {aisle:?}");
+    let chosen = 1;
+    let aisle = &grid[chosen * cols..(chosen + 1) * cols];
+    println!("aisle {chosen} on its own: {aisle:?}");
 
     // Takeaway 3: each chunk is a slice into grid, not a copy
     let mut starts: Vec<*const u16> = Vec::new();

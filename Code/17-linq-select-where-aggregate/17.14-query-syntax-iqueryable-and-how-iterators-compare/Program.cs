@@ -18,10 +18,11 @@ using System.Linq.Expressions;
         where total >= 900
         orderby total descending
         select $"{order.Customer} {order.Product} {total}";
+    Console.WriteLine("lines of 900 cents or more:");
     var index = 0;
     foreach (var line in report)
     {
-        Console.WriteLine($"line {index}: {line}");
+        Console.WriteLine($"    line {index}: {line}");
         index++;
     }
 
@@ -51,9 +52,10 @@ using System.Linq.Expressions;
         .Select(group => new { Customer = group.Key,
             Total = group.Sum(order => order.Quantity * order.UnitPrice) })
         .OrderBy(row => row.Customer, StringComparer.Ordinal);
+    Console.WriteLine("spent per customer:");
     foreach (var row in spent)
     {
-        Console.WriteLine($"{row.Customer} spent {row.Total}");
+        Console.WriteLine($"    {row.Customer} spent {row.Total}");
     }
 
     // Takeaway 3: the IQueryable holds the whole query as an expression tree

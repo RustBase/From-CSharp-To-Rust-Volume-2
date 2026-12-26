@@ -64,7 +64,7 @@ fn invert_a_dictionary() {
     }
     println!("150 cents buys: {}", by_price[&150]);
     for price in [90, 120, 150] {
-        println!("    {price}: {}", by_price[&price]);
+        println!("    {price} cents: {}", by_price[&price]);
     }
 
     // Takeaway 5: one entry per price, and a missing price is None
@@ -98,7 +98,7 @@ fn invert_when_values_repeat() {
         if let Some(items) = items_at.get_mut(&price) {
             // the map handed the items out in no fixed order
             items.sort();
-            println!("    {price}: {}", items.join(", "));
+            println!("    {price} cents: {}", items.join(", "));
         }
     }
 

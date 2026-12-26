@@ -25,11 +25,11 @@ List<(int Day, int Amount)> original =
 
 // the index loop writes a whole new tuple back
 List<(int Day, int Amount)> byIndex = [.. original];
-for (var i = 0; i < byIndex.Count; i++)
+for (var j = 0; j < byIndex.Count; j++)
 {
-    if (byIndex[i].Amount < 0)
+    if (byIndex[j].Amount < 0)
     {
-        byIndex[i] = (byIndex[i].Day, byIndex[i].Amount - 1);
+        byIndex[j] = (byIndex[j].Day, byIndex[j].Amount - 1);
     }
 }
 if (!byIndex.SequenceEqual(transactions)) throw new Exception("index loop");

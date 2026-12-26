@@ -17,7 +17,7 @@
     }
     foreach (var (day, total) in days)
     {
-        Console.WriteLine($"day {day}: {total}");
+        Console.WriteLine($"    day {day}: {total}");
     }
 
     // Watch out: GroupBy groups the whole sequence
@@ -32,12 +32,12 @@
 {
     int[] payments = [-45, -30, -15, -60];
 
-    // every pair i < j, each pair once
+    // every pair j < k, each pair once
     var index = 0;
     foreach (var (first, second) in Pairs(payments))
     {
         if (first + second == -75)
-            Console.WriteLine($"pair {index}: {first}, {second}");
+            Console.WriteLine($"    pair {index}: {first}, {second}");
         index++;
     }
 
@@ -50,11 +50,11 @@
 
     static IEnumerable<(T, T)> Pairs<T>(IReadOnlyList<T> items)
     {
-        for (var i = 0; i < items.Count; i++)
+        for (var j = 0; j < items.Count; j++)
         {
-            for (var j = i + 1; j < items.Count; j++)
+            for (var k = j + 1; k < items.Count; k++)
             {
-                yield return (items[i], items[j]);
+                yield return (items[j], items[k]);
             }
         }
     }
@@ -66,7 +66,7 @@
     var index = 0;
     foreach (var order in Permutations(standingOrders))
     {
-        Console.WriteLine($"order {index}: {string.Join(", ", order)}");
+        Console.WriteLine($"    order {index}: {string.Join(", ", order)}");
         index++;
     }
 
@@ -82,12 +82,12 @@
             yield return [];
             yield break;
         }
-        for (var i = 0; i < items.Count; i++)
+        for (var j = 0; j < items.Count; j++)
         {
-            var rest = items.Where((_, position) => position != i).ToList();
+            var rest = items.Where((_, position) => position != j).ToList();
             foreach (var tail in Permutations(rest))
             {
-                yield return [items[i], .. tail];
+                yield return [items[j], .. tail];
             }
         }
     }
@@ -104,7 +104,7 @@
                   select (day, account);
     foreach (var (day, account) in product)
     {
-        Console.WriteLine($"day {day}: {account}");
+        Console.WriteLine($"    day {day}: {account}");
     }
 
     // Takeaway 5: SelectMany is the same product

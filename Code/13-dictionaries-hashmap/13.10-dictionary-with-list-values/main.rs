@@ -48,7 +48,7 @@ fn read_one_item() {
     // None if either the supplier or the item is missing
     let second = suppliers.get("Orchard").and_then(|items| items.get(1));
     println!("Orchard's second item: {}", second.unwrap_or(&"none"));
-    let missing = suppliers.get("Fenland").and_then(|items| items.get(0));
+    let missing = suppliers.get("Fenland").and_then(|items| items.first());
     println!("Fenland's first item: {}", missing.unwrap_or(&"none"));
 
     // Takeaway 3: the chain gives Some or None

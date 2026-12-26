@@ -28,9 +28,9 @@
         _ = stock["kiwis"];
         throw new Exception("the indexer should have thrown");
     }
-    catch (KeyNotFoundException e)
+    catch (KeyNotFoundException exception)
     {
-        if (e.Message != "The given key 'kiwis' was not present in the dictionary.")
+        if (exception.Message != "The given key 'kiwis' was not present in the dictionary.")
             throw new Exception("the message names the key");
     }
 }

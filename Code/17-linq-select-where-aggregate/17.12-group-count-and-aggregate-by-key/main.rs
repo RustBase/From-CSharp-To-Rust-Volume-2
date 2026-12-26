@@ -16,8 +16,9 @@ fn main() {
     for order in &orders {
         bought.entry(order.0).or_default().push(order.1);
     }
+    println!("purchases per customer:");
     for (customer, products) in &bought {
-        println!("{customer} bought {}", products.join(", "));
+        println!("    {customer} bought {}", products.join(", "));
     }
 
     // Takeaway 2: each group keeps the line order
@@ -29,7 +30,7 @@ fn main() {
             groups
         });
     assert_eq!(by_fold, bought);
-    // Watch out: chunk_by groups neighbours only, five runs for three customers
+    // Watch out: chunk_by groups neighbors only, five runs for three customers
     let runs = orders.chunk_by(|left, right| left.0 == right.0).count();
     assert_eq!(runs, 5);
     // Watch out: a HashMap holds the same groups, in an order of its own
@@ -59,11 +60,13 @@ fn count_and_sum() {
         *lines_per_product.entry(order.1).or_insert(0) += 1;
         *spent.entry(order.0).or_insert(0) += order.2 * order.3;
     }
+    println!("lines per product:");
     for (product, count) in &lines_per_product {
-        println!("lines of {product}: {count}");
+        println!("    lines of {product}: {count}");
     }
+    println!("spent per customer:");
     for (customer, total) in &spent {
-        println!("{customer} spent {total}");
+        println!("    {customer} spent {total}");
     }
 
     // Takeaway 3: the BTreeMap walks its keys sorted

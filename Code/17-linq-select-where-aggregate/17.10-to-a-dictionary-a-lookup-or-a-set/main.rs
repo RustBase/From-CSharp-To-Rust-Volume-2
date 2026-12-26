@@ -52,12 +52,13 @@ fn lookup() {
             lists.entry(order.0).or_default().push(order.1);
             lists
         });
+    println!("purchases:");
     for name in ["John Smith", "Mary", "Sam", "Kim"] {
         match bought.get(name) {
             Some(products) => {
-                println!("{name} bought: {}", products.join(", "));
+                println!("    {name} bought: {}", products.join(", "));
             }
-            None => println!("{name} bought: nothing"),
+            None => println!("    {name} bought: nothing"),
         }
     }
 

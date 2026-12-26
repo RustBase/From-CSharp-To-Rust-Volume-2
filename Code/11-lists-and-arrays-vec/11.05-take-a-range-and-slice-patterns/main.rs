@@ -45,8 +45,9 @@ fn describe(days: &[u32]) -> String {
     match days {
         [] => String::from("nothing logged yet"),
         [only] => format!("one day, {only} steps"),
-        [mon, tue, rest @ ..] => {
-            format!("Mon {mon}, Tue {tue}, then {} more days", rest.len())
+        [monday, tuesday, rest @ ..] => {
+            let later = rest.len();
+            format!("Mon {monday}, Tue {tuesday}, then {later} more days")
         }
     }
 }

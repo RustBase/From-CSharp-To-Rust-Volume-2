@@ -62,12 +62,12 @@
     static double? Median(double[] values)
     {
         var sorted = values.Order().ToArray();
-        var mid = sorted.Length / 2;
+        var half = sorted.Length / 2;
         return sorted.Length switch
         {
             0 => null,
-            var len when len % 2 == 0 => (sorted[mid - 1] + sorted[mid]) / 2,
-            _ => sorted[mid],
+            var size when size % 2 == 0 => (sorted[half - 1] + sorted[half]) / 2,
+            _ => sorted[half],
         };
     }
 
@@ -86,12 +86,12 @@
 {
     double[] week = [11, 7, 12, 9, 11];
 
-    if (StdDev(week) is double spread)
+    if (StandardDeviation(week) is double spread)
         Console.WriteLine($"standard deviation: {spread}");
-    if (StdDev([11]) is null)
+    if (StandardDeviation([11]) is null)
         Console.WriteLine("one day: no standard deviation");
 
-    static double? StdDev(double[] values)
+    static double? StandardDeviation(double[] values)
     {
         if (values.Length < 2) return null;
         var average = values.Average();

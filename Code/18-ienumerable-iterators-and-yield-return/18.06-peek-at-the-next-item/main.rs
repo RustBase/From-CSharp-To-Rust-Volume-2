@@ -6,17 +6,17 @@ fn main() {
     let transactions: [(u8, i32); 6] =
         [(1, 120), (1, -45), (2, -30), (4, 200), (4, -15), (5, -60)];
 
-    let mut it = transactions.iter().peekable();
-    while let Some(&(day, amount)) = it.next() {
+    let mut iterator = transactions.iter().peekable();
+    while let Some(&(day, amount)) = iterator.next() {
         let mut net = amount;
         let mut count = 1;
         // look at the next transaction, take it only on the same day
-        while let Some(&&(next_day, more)) = it.peek()
+        while let Some(&&(next_day, more)) = iterator.peek()
             && next_day == day
         {
             net += more;
             count += 1;
-            it.next();
+            iterator.next();
         }
         let noun = if count == 1 { "transaction" } else { "transactions" };
         println!("    day {day}: {count} {noun}, net {net}");
@@ -46,12 +46,12 @@ fn take_only_when_it_matches() {
     let transactions: [(u8, i32); 6] =
         [(1, 120), (1, -45), (2, -30), (4, 200), (4, -15), (5, -60)];
 
-    let mut it = transactions.iter().peekable();
-    while let Some(&(day, amount)) = it.next() {
+    let mut iterator = transactions.iter().peekable();
+    while let Some(&(day, amount)) = iterator.next() {
         let mut net = amount;
         let mut count = 1;
         // next_if takes the next transaction only while it is on the same day
-        while let Some(&(_, more)) = it.next_if(|next| next.0 == day) {
+        while let Some(&(_, more)) = iterator.next_if(|next| next.0 == day) {
             net += more;
             count += 1;
         }

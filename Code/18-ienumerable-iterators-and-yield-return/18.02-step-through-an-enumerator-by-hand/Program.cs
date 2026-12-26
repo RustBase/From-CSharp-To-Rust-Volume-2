@@ -6,19 +6,21 @@
     List<(int Day, int Amount)> transactions =
         [(1, 120), (1, -45), (2, -30), (4, 200), (4, -15), (5, -60)];
 
-    using var it = transactions.GetEnumerator();
-    if (it.MoveNext())
+    using var enumerator = transactions.GetEnumerator();
+    if (enumerator.MoveNext())
     {
-        Console.WriteLine($"first: day {it.Current.Day}, {it.Current.Amount}");
+        Console.WriteLine(
+            $"first: day {enumerator.Current.Day}, {enumerator.Current.Amount}");
     }
-    if (it.MoveNext())
+    if (enumerator.MoveNext())
     {
-        Console.WriteLine($"second: day {it.Current.Day}, {it.Current.Amount}");
+        Console.WriteLine(
+            $"second: day {enumerator.Current.Day}, {enumerator.Current.Amount}");
     }
     var position = 2;
-    while (it.MoveNext())
+    while (enumerator.MoveNext())
     {
-        var (day, amount) = it.Current;
+        var (day, amount) = enumerator.Current;
         Console.WriteLine($"    transaction {position}: day {day}, {amount}");
         position++;
     }
@@ -27,8 +29,8 @@
     using var fresh = transactions.GetEnumerator();
     if (fresh.Current != (0, 0)) throw new Exception("default before MoveNext");
     // after the end, MoveNext keeps answering false, and Current is default
-    if (it.MoveNext() || it.MoveNext()) throw new Exception("false at the end");
-    if (it.Current != (0, 0)) throw new Exception("default after the end");
+    if (enumerator.MoveNext() || enumerator.MoveNext()) throw new Exception("false at the end");
+    if (enumerator.Current != (0, 0)) throw new Exception("default after the end");
 
     // Watch out: an array's enumerator throws instead of returning default
     (int Day, int Amount)[] array = [.. transactions];

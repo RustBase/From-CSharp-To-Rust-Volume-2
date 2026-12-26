@@ -35,7 +35,7 @@
     foreach (var (name, kilos) in typed)
         stock[name] = kilos;
     // the key keeps the spelling first used
-    var sorted = stock.OrderBy(kv => kv.Key, StringComparer.OrdinalIgnoreCase);
+    var sorted = stock.OrderBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase);
     foreach (var (name, kilos) in sorted)
         Console.WriteLine($"    {name}: {kilos}");
 }

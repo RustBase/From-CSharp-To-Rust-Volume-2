@@ -24,7 +24,7 @@
 
     // Watch out: Concat and ToDictionary throw on the repeated key
     var threw = false;
-    try { morning.Concat(afternoon).ToDictionary(kv => kv.Key, kv => kv.Value); }
+    try { morning.Concat(afternoon).ToDictionary(pair => pair.Key, pair => pair.Value); }
     catch (ArgumentException) { threw = true; }
     if (!threw) throw new Exception("ToDictionary should throw");
     if (morning["pears"] != 7) throw new Exception("morning unchanged");
@@ -43,12 +43,12 @@
         byPrice[price] = item;
     Console.WriteLine($"150 cents buys: {byPrice[150]}");
     foreach (var price in new[] { 90, 120, 150 })
-        Console.WriteLine($"    {price}: {byPrice[price]}");
+        Console.WriteLine($"    {price} cents: {byPrice[price]}");
 
     // Watch out: ToDictionary throws when two keys share a value
     prices["kiwis"] = 120;
     var threw = false;
-    try { prices.ToDictionary(kv => kv.Value, kv => kv.Key); }
+    try { prices.ToDictionary(pair => pair.Value, pair => pair.Key); }
     catch (ArgumentException) { threw = true; }
     if (!threw) throw new Exception("ToDictionary should throw");
 }
@@ -75,6 +75,6 @@
     {
         var items = itemsAt[price];
         items.Sort(StringComparer.Ordinal);
-        Console.WriteLine($"    {price}: {string.Join(", ", items)}");
+        Console.WriteLine($"    {price} cents: {string.Join(", ", items)}");
     }
 }

@@ -12,9 +12,10 @@
 
     var bought = orders.GroupBy(order => order.Customer,
         order => order.Product);
+    Console.WriteLine("purchases per customer:");
     foreach (var group in bought)
     {
-        Console.WriteLine($"{group.Key} bought {string.Join(", ", group)}");
+        Console.WriteLine($"    {group.Key} bought {string.Join(", ", group)}");
     }
 
     // Watch out: GroupBy gives the keys in first-seen order
@@ -35,16 +36,18 @@
 
     var linesPerProduct = orders.CountBy(order => order.Product)
         .OrderBy(pair => pair.Key, StringComparer.Ordinal);
+    Console.WriteLine("lines per product:");
     foreach (var (product, count) in linesPerProduct)
     {
-        Console.WriteLine($"lines of {product}: {count}");
+        Console.WriteLine($"    lines of {product}: {count}");
     }
     var spent = orders.AggregateBy(order => order.Customer, 0,
             (total, order) => total + order.Quantity * order.UnitPrice)
         .OrderBy(pair => pair.Key, StringComparer.Ordinal);
+    Console.WriteLine("spent per customer:");
     foreach (var (customer, total) in spent)
     {
-        Console.WriteLine($"{customer} spent {total}");
+        Console.WriteLine($"    {customer} spent {total}");
     }
 
     // Watch out: CountBy keeps first-seen order too

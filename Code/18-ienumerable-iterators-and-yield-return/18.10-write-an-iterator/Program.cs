@@ -7,7 +7,7 @@
     var index = 0;
     foreach (var (day, amount) in ReadStatement(lines))
     {
-        Console.WriteLine($"transaction {index}: day {day}, {amount}");
+        Console.WriteLine($"    transaction {index}: day {day}, {amount}");
         index++;
     }
 

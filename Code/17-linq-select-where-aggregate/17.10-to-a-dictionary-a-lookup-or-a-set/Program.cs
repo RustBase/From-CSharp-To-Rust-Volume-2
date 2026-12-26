@@ -54,11 +54,12 @@
 
     var bought = orders.ToLookup(order => order.Customer,
         order => order.Product);
+    Console.WriteLine("purchases:");
     foreach (var name in new[] { "John Smith", "Mary", "Sam", "Kim" })
     {
         var products = string.Join(", ", bought[name]);
         var shown = products == "" ? "nothing" : products;
-        Console.WriteLine($"{name} bought: {shown}");
+        Console.WriteLine($"    {name} bought: {shown}");
     }
 
     // Watch out: a lookup gives an empty sequence for a missing key

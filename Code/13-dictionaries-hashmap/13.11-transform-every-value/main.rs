@@ -27,8 +27,9 @@ fn main() {
     }
     assert_eq!(labels["plums"], "99 cents");
     // Watch out: divide last, or the cents are lost
-    assert_eq!(125 * 110 / 100, 137);
-    assert_eq!(125 / 100 * 110, 110);
+    let cents: u32 = 125;
+    assert_eq!(cents * 110 / 100, 137);
+    assert_eq!(cents / 100 * 110, 110);
     // Watch out: keys that become equal merge into one entry
     let typed = HashMap::from([("plums", 1), ("PLUMS", 2)]);
     let mut lowered: HashMap<String, u32> = HashMap::new();

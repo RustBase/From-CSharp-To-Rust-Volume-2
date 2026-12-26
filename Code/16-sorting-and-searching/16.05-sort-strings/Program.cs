@@ -14,8 +14,8 @@ using System.Globalization;
     Console.WriteLine($"ordinal: {string.Join(", ", ordinal)}");
 
     // Takeaway 4: a named culture's order, checked but not printed
-    var enUs = StringComparer.Create(CultureInfo.GetCultureInfo("en-US"), false);
-    var byCulture = names.Order(enUs).ToList();
+    var americanOrder = StringComparer.Create(CultureInfo.GetCultureInfo("en-US"), false);
+    var byCulture = names.Order(americanOrder).ToList();
     if (string.Join(", ", byCulture) != "alex, John Smith, Kim, Mary, sam")
         throw new Exception("en-US order");
     // Watch out: List<string>.Sort() with no comparer uses the current culture
@@ -26,10 +26,10 @@ using System.Globalization;
     if (!defaultSort.SequenceEqual(cultureSort))
         throw new Exception("List<string>.Sort() is culture-aware");
     // Watch out: Swedish puts Å after Z, English before
-    var svSe = CultureInfo.GetCultureInfo("sv-SE").CompareInfo;
-    if (svSe.Compare("Åsa", "Zoe") <= 0) throw new Exception("sv-SE");
-    var enUsInfo = CultureInfo.GetCultureInfo("en-US").CompareInfo;
-    if (enUsInfo.Compare("Åsa", "Zoe") >= 0) throw new Exception("en-US");
+    var swedish = CultureInfo.GetCultureInfo("sv-SE").CompareInfo;
+    if (swedish.Compare("Åsa", "Zoe") <= 0) throw new Exception("sv-SE");
+    var american = CultureInfo.GetCultureInfo("en-US").CompareInfo;
+    if (american.Compare("Åsa", "Zoe") >= 0) throw new Exception("en-US");
 }
 
 // Code 16.5.3

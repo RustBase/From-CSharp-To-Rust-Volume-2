@@ -8,7 +8,7 @@
     // Zip stops at the shorter side
     foreach (var (number, month) in CountFrom(1001).Zip(months))
     {
-        Console.WriteLine($"statement {number}: {month}");
+        Console.WriteLine($"    statement {number}: {month}");
     }
 
     // Watch out: a byte counter wraps round to 0 without a word

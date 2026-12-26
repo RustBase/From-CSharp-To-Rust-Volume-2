@@ -5,8 +5,8 @@
 {
     int[][] grid = [[5, 0, 2, 7], [1, 3, 0, 4], [6, 2, 8, 0]];
 
-    for (var r = 0; r < grid.Length; r++)
-        Console.WriteLine($"    aisle {r}: [{string.Join(", ", grid[r])}]");
+    for (var row = 0; row < grid.Length; row++)
+        Console.WriteLine($"    aisle {row}: [{string.Join(", ", grid[row])}]");
     Console.WriteLine($"aisle 1, bay 2: {grid[1][2]}");
 
     var total = 0;
@@ -21,8 +21,8 @@
     Console.WriteLine($"after restock, aisle 1: [{string.Join(", ", grid[1])}]");
 
     // Watch out: a bay that may not exist needs both lengths checked
-    var (row, col) = (3, 0);
-    if (row < grid.Length && col < grid[row].Length)
+    var (wantedRow, wantedCol) = (3, 0);
+    if (wantedRow < grid.Length && wantedCol < grid[wantedRow].Length)
         throw new Exception("aisle 3 is missing");
 
     // Watch out: grid[3][0] throws IndexOutOfRangeException
@@ -37,18 +37,18 @@
 // Code 15.3.3
 {
     var fresh = new int[3][];
-    for (var r = 0; r < fresh.Length; r++)
-        fresh[r] = new int[4];
+    for (var row = 0; row < fresh.Length; row++)
+        fresh[row] = new int[4];
     Console.WriteLine($"new grid: {fresh.Length} aisles of {fresh[0].Length} bays");
 
     var racks = new List<List<int>>();
     racks.Add([4, 1]);
     racks.Add([3]);
     racks.Add([2, 2, 5]);
-    for (var r = 0; r < racks.Count; r++)
+    for (var row = 0; row < racks.Count; row++)
     {
-        var cells = string.Join(", ", racks[r]);
-        Console.WriteLine($"    rack {r}, length {racks[r].Count}: [{cells}]");
+        var cells = string.Join(", ", racks[row]);
+        Console.WriteLine($"    rack {row}, length {racks[row].Count}: [{cells}]");
     }
 
     // Takeaway 3: new int[3][] holds three empty slots until each is filled

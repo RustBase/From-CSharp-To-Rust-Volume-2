@@ -48,8 +48,9 @@
             return $"{order.Product}: {order.UnitPrice} -> {price}";
         })
         .ToList();
+    Console.WriteLine("discounted prices:");
     foreach (var (index, line) in discounted.Index())
-        Console.WriteLine($"discount {index}: {line}");
+        Console.WriteLine($"    discount {index}: {line}");
 
     // Zip stops at the shorter sequence
     if (discounted.Count != 3) throw new Exception("three pairs");

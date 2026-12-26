@@ -77,11 +77,11 @@
     double[,] grid = { { 5, 0, 2, 7 }, { 1, 3, 0, 4 }, { 6, 2, 8, 0 } };
     // grid times its transpose: every aisle against every aisle
     var product = new double[3, 3];
-    for (var i = 0; i < 3; i++)
+    for (var j = 0; j < 3; j++)
     {
-        for (var j = 0; j < 3; j++)
+        for (var k = 0; k < 3; k++)
         {
-            for (var k = 0; k < 4; k++) product[i, j] += grid[i, k] * grid[j, k];
+            for (var l = 0; l < 4; l++) product[j, k] += grid[j, l] * grid[k, l];
         }
     }
     var rows = product.GetLength(0);

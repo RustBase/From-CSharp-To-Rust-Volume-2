@@ -89,8 +89,9 @@ fn join() {
             Some(format!("{} {} ships to {city}", order.0, order.1))
         })
         .collect();
+    println!("shipping list:");
     for (index, line) in shipped.iter().enumerate() {
-        println!("line {index}: {line}");
+        println!("    line {index}: {line}");
     }
 
     // Takeaway 4 and Watch out: four lines, Sam's dropped
@@ -115,7 +116,6 @@ fn join() {
 
 // Code 17.13.8
 fn group_join() {
-    // customer, product, quantity, unit price in cents
     let orders: Vec<(&str, &str, u32, u32)> = vec![
         ("John Smith", "tea", 2, 450), ("Mary", "coffee", 1, 1200),
         ("John Smith", "mug", 1, 800), ("Sam", "tea", 3, 450),
@@ -128,12 +128,13 @@ fn group_join() {
     for order in &orders {
         lines_of.entry(order.0).or_default().push(order.1);
     }
+    println!("orders per customer:");
     for (name, city) in &customers {
         match lines_of.get(name) {
             Some(products) => {
-                println!("{name} in {city}: {}", products.join(", "));
+                println!("    {name} in {city}: {}", products.join(", "));
             }
-            None => println!("{name} in {city}: no orders"),
+            None => println!("    {name} in {city}: no orders"),
         }
     }
 

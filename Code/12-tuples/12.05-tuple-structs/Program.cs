@@ -39,8 +39,9 @@
     if (!(firstLeg != secondLeg)) throw new Exception("record struct !=");
 }
 
-static Blocks BlocksBetween((int X, int Y) from, (int X, int Y) to) =>
-    new(Math.Abs(from.X - to.X) + Math.Abs(from.Y - to.Y));
+static Blocks BlocksBetween(
+    (int East, int North) from, (int East, int North) to) =>
+    new(Math.Abs(from.East - to.East) + Math.Abs(from.North - to.North));
 
 static int DeliveryFee(Blocks distance, int parcels) =>
     distance.Value * 100 + parcels * 50;

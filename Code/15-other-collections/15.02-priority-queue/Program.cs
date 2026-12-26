@@ -28,7 +28,7 @@
     catch (InvalidOperationException) { }
 
     // Watch out: an (urgency, sequence) priority keeps arrival order
-    var ties = new PriorityQueue<string, (byte Urgency, int Seq)>();
+    var ties = new PriorityQueue<string, (byte Urgency, int Sequence)>();
     ties.Enqueue("restock", (2, 0));
     ties.Enqueue("ship order 17", (2, 1));
     ties.Enqueue("count stock", (2, 2));

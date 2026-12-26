@@ -29,11 +29,11 @@
     var newestFirst = Enumerable.Reverse(steps).ToList();
     Console.WriteLine($"newest first: [{string.Join(", ", newestFirst)}]");
     Console.WriteLine($"still in order: [{string.Join(", ", steps)}]");
-    // turn the list itself round
+    // turn the list itself around
     steps.Reverse();
     Console.WriteLine($"after reverse: [{string.Join(", ", steps)}]");
 
-    // Reverse(index, count) turns part of the list round
+    // Reverse(index, count) turns part of the list around
     List<int> weekendSwapped = [4200, 8100, 6500, 12000, 3900, 7700, 9800];
     weekendSwapped.Reverse(5, 2);
     if (weekendSwapped[5] != 9800 || weekendSwapped[6] != 7700)

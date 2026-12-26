@@ -62,8 +62,9 @@ fn pair_up() {
             format!("{}: {} -> {price}", order.1, order.3)
         })
         .collect();
+    println!("discounted prices:");
     for (index, line) in discounted.iter().enumerate() {
-        println!("discount {index}: {line}");
+        println!("    discount {index}: {line}");
     }
 
     // Takeaway 3 and Watch out: five orders and three discounts give three pairs

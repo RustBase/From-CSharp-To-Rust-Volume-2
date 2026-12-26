@@ -21,9 +21,9 @@ using System.Runtime.CompilerServices;
         for (var index = 0; index < stop.Length; index++)
         {
             // skip the name: only the int elements are coordinates
-            if (stop[index] is int coord)
+            if (stop[index] is int coordinate)
             {
-                blocks += Math.Abs(coord);
+                blocks += Math.Abs(coordinate);
             }
         }
         return blocks;
@@ -40,12 +40,12 @@ using System.Runtime.CompilerServices;
 
 // Code 12.3.3
 {
-    (string Name, int[] Coords) library = ("Library", [-2, 5]);
+    (string Name, int[] Coordinates) library = ("Library", [-2, 5]);
 
     var blocks = 0;
-    foreach (var coord in library.Coords)
+    foreach (var coordinate in library.Coordinates)
     {
-        blocks += Math.Abs(coord);
+        blocks += Math.Abs(coordinate);
     }
     Console.WriteLine($"{library.Name} is {blocks} blocks from the depot");
 }

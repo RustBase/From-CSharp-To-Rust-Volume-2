@@ -17,10 +17,10 @@ using System.Collections;
     }
     var text = "";
     var occupied = 0;
-    for (var i = 0; i < morning.Length; i++)
+    for (var j = 0; j < morning.Length; j++)
     {
-        text += morning[i] ? '1' : '0';
-        if (morning[i]) occupied++;
+        text += morning[j] ? '1' : '0';
+        if (morning[j]) occupied++;
     }
     Console.WriteLine($"morning: {text}");
     Console.WriteLine($"occupied in the morning: {occupied}");

@@ -51,7 +51,7 @@
     {
         [] => "nothing logged yet",
         [var only] => $"one day, {only} steps",
-        [var mon, var tue, .. var rest] =>
-            $"Mon {mon}, Tue {tue}, then {rest.Count} more days",
+        [var monday, var tuesday, .. var rest] =>
+            $"Mon {monday}, Tue {tuesday}, then {rest.Count} more days",
     };
 }

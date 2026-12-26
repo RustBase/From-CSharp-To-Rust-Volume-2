@@ -6,22 +6,22 @@ fn main() {
     let transactions: [(u8, i32); 6] =
         [(1, 120), (1, -45), (2, -30), (4, 200), (4, -15), (5, -60)];
 
-    let mut it = transactions.iter();
-    if let Some(&(day, amount)) = it.next() {
+    let mut iterator = transactions.iter();
+    if let Some(&(day, amount)) = iterator.next() {
         println!("first: day {day}, {amount}");
     }
-    if let Some(&(day, amount)) = it.next() {
+    if let Some(&(day, amount)) = iterator.next() {
         println!("second: day {day}, {amount}");
     }
     let mut position = 2;
-    while let Some(&(day, amount)) = it.next() {
+    while let Some(&(day, amount)) = iterator.next() {
         println!("    transaction {position}: day {day}, {amount}");
         position += 1;
     }
 
     // Takeaway 3: after the end, next() keeps answering None
-    assert_eq!(it.next(), None);
-    assert_eq!(it.next(), None);
+    assert_eq!(iterator.next(), None);
+    assert_eq!(iterator.next(), None);
     // Watch out: no Reset; a new iter() starts again from the first item
     let mut again = transactions.iter();
     assert_eq!(again.next(), Some(&(1, 120)));

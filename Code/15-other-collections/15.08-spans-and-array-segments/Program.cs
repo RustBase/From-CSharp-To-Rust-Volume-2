@@ -64,9 +64,9 @@ static int Total(ReadOnlySpan<int> bays)
 
 static void Restock(Span<int> bays, int amount)
 {
-    for (var i = 0; i < bays.Length; i++)
+    for (var j = 0; j < bays.Length; j++)
     {
-        if (bays[i] == 0) bays[i] = amount;
+        if (bays[j] == 0) bays[j] = amount;
     }
 }
 

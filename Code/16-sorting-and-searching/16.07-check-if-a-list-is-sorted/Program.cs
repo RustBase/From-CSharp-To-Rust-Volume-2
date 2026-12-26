@@ -46,18 +46,18 @@
 // the base class library has no IsSorted, so we loop over neighbors
 static bool IsSorted(List<int> values)
 {
-    for (var i = 1; i < values.Count; i++)
+    for (var j = 1; j < values.Count; j++)
     {
-        if (values[i - 1] > values[i]) return false;
+        if (values[j - 1] > values[j]) return false;
     }
     return true;
 }
 
 static bool IsSortedPaces(double[] values)
 {
-    for (var i = 1; i < values.Length; i++)
+    for (var j = 1; j < values.Length; j++)
     {
-        if (values[i - 1] > values[i]) return false;
+        if (values[j - 1] > values[j]) return false;
     }
     return true;
 }

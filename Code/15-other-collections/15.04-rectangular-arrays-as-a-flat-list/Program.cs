@@ -16,8 +16,8 @@
 
     var bay = 3;
     List<int> column = [];
-    for (var r = 0; r < rows; r++)
-        column.Add(grid[r, bay]);
+    for (var row = 0; row < rows; row++)
+        column.Add(grid[row, bay]);
     Console.WriteLine($"bay {bay} down the aisles: [{string.Join(", ", column)}]");
 
     grid[1, 2] = 9;
@@ -40,25 +40,25 @@
     int[,] grid = { { 5, 0, 2, 7 }, { 1, 3, 0, 4 }, { 6, 2, 8, 0 } };
     var cols = grid.GetLength(1);
 
-    for (var r = 0; r < grid.GetLength(0); r++)
+    for (var row = 0; row < grid.GetLength(0); row++)
     {
         List<int> cells = [];
         var total = 0;
-        for (var c = 0; c < cols; c++)
+        for (var col = 0; col < cols; col++)
         {
-            cells.Add(grid[r, c]);
-            total += grid[r, c];
+            cells.Add(grid[row, col]);
+            total += grid[row, col];
         }
         var text = string.Join(", ", cells);
-        Console.WriteLine($"    aisle {r}: [{text}], total {total}");
+        Console.WriteLine($"    aisle {row}: [{text}], total {total}");
     }
 
     // one aisle has to be copied out of an int[,]
-    var row = 1;
+    var chosen = 1;
     var aisle = new int[cols];
-    for (var c = 0; c < cols; c++)
-        aisle[c] = grid[row, c];
-    Console.WriteLine($"aisle {row} on its own: [{string.Join(", ", aisle)}]");
+    for (var col = 0; col < cols; col++)
+        aisle[col] = grid[chosen, col];
+    Console.WriteLine($"aisle {chosen} on its own: [{string.Join(", ", aisle)}]");
 
     // Takeaway 4: the copy is separate from the grid
     aisle[0] = 99;

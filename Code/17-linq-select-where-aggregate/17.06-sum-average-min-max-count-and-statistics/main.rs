@@ -56,7 +56,7 @@ fn main() {
     );
 
     mean_and_median();
-    standard_deviation();
+    spread_of_the_week();
 }
 
 // Code 17.6.4
@@ -68,11 +68,11 @@ fn mean(values: &[f64]) -> Option<f64> {
 fn median(values: &[f64]) -> Option<f64> {
     let mut sorted = values.to_vec();
     sorted.sort_by(f64::total_cmp);
-    let mid = sorted.len() / 2;
+    let half = sorted.len() / 2;
     match sorted.len() {
         0 => None,
-        len if len % 2 == 0 => Some((sorted[mid - 1] + sorted[mid]) / 2.0),
-        _ => Some(sorted[mid]),
+        size if size % 2 == 0 => Some((sorted[half - 1] + sorted[half]) / 2.0),
+        _ => Some(sorted[half]),
     }
 }
 
@@ -90,13 +90,13 @@ fn mean_and_median() {
     // Takeaway 6: an even count averages the two middle values
     assert_eq!(median(&[4.0, 1.0, 3.0, 2.0]), Some(2.5));
     assert_eq!(median(&[]), None);
-    // Watch out: f64 has no max(); fold with f64::max, or max_by with total_cmp
+    // Watch out: an f64 list has no max(); fold with f64::max, or max_by with total_cmp
     assert_eq!(week.iter().copied().fold(f64::NEG_INFINITY, f64::max), 12.0);
     assert_eq!(week.iter().copied().max_by(f64::total_cmp), Some(12.0));
 }
 
 // Code 17.6.6
-fn std_dev(values: &[f64]) -> Option<f64> {
+fn standard_deviation(values: &[f64]) -> Option<f64> {
     if values.len() < 2 {
         return None;
     }
@@ -105,12 +105,12 @@ fn std_dev(values: &[f64]) -> Option<f64> {
     Some((squares / (values.len() - 1) as f64).sqrt())
 }
 
-fn standard_deviation() {
+fn spread_of_the_week() {
     let week = [11.0, 7.0, 12.0, 9.0, 11.0];
-    if let Some(spread) = std_dev(&week) {
+    if let Some(spread) = standard_deviation(&week) {
         println!("standard deviation: {spread}");
     }
-    if std_dev(&[11.0]).is_none() {
+    if standard_deviation(&[11.0]).is_none() {
         println!("one day: no standard deviation");
     }
 

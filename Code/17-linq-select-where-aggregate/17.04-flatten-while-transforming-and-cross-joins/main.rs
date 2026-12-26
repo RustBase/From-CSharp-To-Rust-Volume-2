@@ -26,7 +26,7 @@ fn main() {
 
     // Takeaway 1 and Watch out: the filter with quantity 0 adds nothing
     assert!(!units.contains(&"filter"));
-    // Takeaway 3: flat_map(f) is map(f) followed by flatten
+    // Takeaway 3: flat_map(transform) is map(transform) followed by flatten
     let words_again: Vec<&str> =
         descriptions.iter().map(|text| text.split(' ')).flatten().collect();
     assert_eq!(words_again, words);

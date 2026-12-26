@@ -12,25 +12,25 @@ fn main() {
     println!("leg: {from} -> {to}, ending at ({to_east}, {to_north})");
 
     let stops = vec![("Depot", 0, 0), ("Bakery", 3, 4), ("Library", -2, 5)];
-    for (index, (stop_name, _, stop_y)) in stops.iter().enumerate() {
-        println!("    stop {index}: {stop_name}, {stop_y} blocks north");
+    for (index, (stop_name, _, stop_north)) in stops.iter().enumerate() {
+        println!("    stop {index}: {stop_name}, {stop_north} blocks north");
     }
 
     // Takeaway 2: `..` skips the same elements as one `_` for each
     let ((from_again, _, _), _) = leg;
     assert_eq!(from, from_again);
     // Takeaway 3: the names in the loop are references into the list
-    for (_, (stop_name, _, stop_y)) in stops.iter().enumerate() {
+    for (_, (stop_name, _, stop_north)) in stops.iter().enumerate() {
         let _: &&str = stop_name;
-        let _: &i32 = stop_y;
+        let _: &i32 = stop_north;
     }
     // Watch out: `..` once in each nested tuple is fine
-    let ((first_stop, ..), (.., last_y)) = leg;
-    assert_eq!((first_stop, last_y), ("Depot", 4));
-    // Watch out: *stop_y, or a & in front of the pattern, gives an i32
+    let ((first_stop, ..), (.., last_north)) = leg;
+    assert_eq!((first_stop, last_north), ("Depot", 4));
+    // Watch out: *stop_north, or a & in front of the pattern, gives an i32
     let mut far_north: u8 = 0;
-    for (_, &(_, _, stop_y)) in stops.iter().enumerate() {
-        if stop_y > 4 {
+    for (_, &(_, _, stop_north)) in stops.iter().enumerate() {
+        if stop_north > 4 {
             far_north += 1;
         }
     }

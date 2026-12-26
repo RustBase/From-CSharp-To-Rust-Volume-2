@@ -13,7 +13,7 @@ fn main() {
     let by_day = transactions.iter().chunk_by(|(day, _)| *day);
     for (day, group) in &by_day {
         let total: i32 = group.map(|(_, amount)| amount).sum();
-        println!("day {day}: {total}");
+        println!("    day {day}: {total}");
     }
 
     // Takeaway 1: the daily totals of the C# loop
@@ -57,10 +57,10 @@ fn main() {
 fn every_pair() {
     let payments = [-45, -30, -15, -60];
 
-    // every pair i < j, each pair once
+    // every pair j < k, each pair once
     for (index, pair) in payments.iter().combinations(2).enumerate() {
         if pair[0] + pair[1] == -75 {
-            println!("pair {index}: {}, {}", pair[0], pair[1]);
+            println!("    pair {index}: {}, {}", pair[0], pair[1]);
         }
     }
 
@@ -85,7 +85,7 @@ fn every_pair() {
 fn every_order() {
     let standing_orders = ["rent", "phone", "gym"];
     for (index, order) in standing_orders.iter().permutations(3).enumerate() {
-        println!("order {index}: {}", order.iter().join(", "));
+        println!("    order {index}: {}", order.iter().join(", "));
     }
 
     // Watch out: the counts grow fast
@@ -102,7 +102,7 @@ fn every_day_with_every_account() {
 
     // for each day, every account
     for (day, account) in days.iter().cartesian_product(accounts.iter()) {
-        println!("day {day}: {account}");
+        println!("    day {day}: {account}");
     }
 
     // Takeaway 5: iproduct! gives the same pairs

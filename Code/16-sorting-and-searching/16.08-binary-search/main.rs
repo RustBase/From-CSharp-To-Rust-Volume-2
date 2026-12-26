@@ -14,10 +14,10 @@ fn main() {
         Err(index) => println!("2800 missing, would go at index {index}"),
     }
     // either side of the Result is a place that keeps the list sorted
-    let at = match times.binary_search(&2800) {
+    let insertion_index = match times.binary_search(&2800) {
         Ok(index) | Err(index) => index,
     };
-    times.insert(at, 2800);
+    times.insert(insertion_index, 2800);
     println!("after inserting 2800: {times:?}");
 
     // Takeaway 1: the Err side already holds the insertion point
